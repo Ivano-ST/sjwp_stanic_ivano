@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      #plava {
+        position: relative;
+        background-color: darkblue;
+        width: 500px;
+        height: 300px;
+        border: 2px solid black;
+      }
+
+      #bijela1 {
+        position: absolute;
+        background-color: white;
+        width: 500px;
+        height: 60px;
+        top: 60px;
+      }
+
+      #bijela2 {
+        position: absolute;
+        background-color: white;
+        width: 500px;
+        height: 60px;
+        top: 180px;
+      }
+
+      #trokut {
+        position: absolute;
+        border-top: 150px solid transparent;
+        border-bottom: 150px solid transparent;
+        border-left: 220px solid red;
+      }
+
+      #zvijezda {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        background-color: white;
+        top: 100px;
+        left: 40px;
+        clip-path: polygon(
+          50% 0%,
+          61% 35%,
+          98% 35%,
+          68% 57%,
+          79% 91%,
+          50% 70%,
+          21% 91%,
+          32% 57%,
+          2% 35%,
+          39% 35%
+        );
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="plava">
+      <div id="bijela1"></div>
+      <div id="bijela2"></div>
+      <div id="trokut"></div>
+      <div id="zvijezda"></div>
+    </div>
+  </body>
+</html>
