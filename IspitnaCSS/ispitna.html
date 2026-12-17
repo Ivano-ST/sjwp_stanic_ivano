@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      #okvir {
+        position: relative;
+        background-color: white;
+        width: 500px;
+        height: 300px;
+        border: 3px solid black;
+      }
+
+      #naziv {
+        position: absolute;
+        padding-left: 80px;
+        padding-top: 5px;
+      }
+
+      #img {
+        position: absolute;
+        clip-path: circle(50%);
+        left: 340px;
+        top: 90px;
+        width: 120px;
+        height: 120px;
+      }
+
+      p {
+        position: absolute;
+        padding-top: 50px;
+        padding-left: 20px;
+        font-size: 20px;
+      }
+
+      #link1 {
+        position: absolute;
+        font-size: 20px;
+        padding-left: 20px;
+      }
+
+      #link2 {
+        position: absolute;
+        font-size: 20px;
+        padding-left: 80px;
+      }
+
+      #plava {
+        position: relative;
+        background-color: darkturquoise;
+        width: 550px;
+        height: 300px;
+        border: 2px solid black;
+      }
+
+      #zelena {
+        position: absolute;
+        background-color: forestgreen;
+        width: 550px;
+        height: 150px;
+        top: 150px;
+      }
+
+      #trokut {
+        position: absolute;
+        border-top: 150px solid transparent;
+        border-bottom: 150px solid transparent;
+        border-left: 230px solid white;
+      }
+
+      #zvijezda {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        left: 30px;
+        top: 100px;
+        background-color: red;
+        clip-path: polygon(
+          50% 0%,
+          61% 35%,
+          98% 35%,
+          68% 57%,
+          79% 91%,
+          50% 70%,
+          21% 91%,
+          32% 57%,
+          2% 35%,
+          39% 35%
+        );
+      }
+
+      #primjer {
+        position: relative;
+        left: 700px;
+      }
+
+      /* OBLIK  */
+      #pozadina {
+        position: relative;
+        background-color: #2d3464;
+        width: 400px;
+        height: 300px;
+      }
+
+      #dolje_pravokutnik {
+        position: absolute;
+        background-color: #dab897;
+        top: 270px;
+        left: 133px;
+        width: 110px;
+        height: 30px;
+      }
+
+      #veliki {
+        position: absolute;
+        background-color: #dab897;
+        top: 200px;
+        left: 82.5px;
+        width: 210px;
+        height: 70px;
+        border-top-right-radius: 500px;
+        border-top-left-radius: 500px;
+      }
+
+      #plavi_pravokutnik {
+        position: absolute;
+        background-color: #2d3464;
+        height: 70px;
+        width: 30px;
+        left: 172.5px;
+        top: 182.5px;
+      }
+
+      #gore_pravkutnik {
+        position: absolute;
+        background-color: #dab897;
+        width: 30px;
+        height: 70px;
+        left: 172.5px;
+        top: 105px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- KARTICA -->
+    <div id="okvir">
+      <h2 id="naziv">Braden Peters</h2>
+      <img
+        id="img"
+        src="Slike/clavicular-041526-ab95661aa6da4ee49a62c0fb0f8bc7c3.jpg"
+        alt="Slika"
+      />
+      <p>
+        Famous American influencer best <br />
+        known for coming up with <br />words/slangs involved in making <br />
+        yourself more appealing. <br />
+        <br />
+        E-mail: clav.braden@gmail.com <br />
+        <br />
+        <a id="link" href="https://www.facebook.com/?locale=hr_HR">Facebook</a>
+        <a id="link2" href="https://www.instagram.com/">Instagram</a>
+      </p>
+    </div>
+
+    <br />
+    <br /><br />
+
+    <!-- ZASTAVA  -->
+    <div id="plava">
+      <div id="zelena"></div>
+      <div id="trokut"></div>
+      <div id="zvijezda"></div>
+    </div>
+
+    <br />
+    <br /><br />
+
+    <!-- OBLIK -->
+    <img id="primjer" src="Slike/oblik.png" alt="Oblik" />
+
+    <div id="pozadina">
+      <div id="dolje_pravokutnik"></div>
+      <div id="veliki"></div>
+      <div id="plavi_pravokutnik"></div>
+      <div id="gore_pravkutnik"></div>
+    </div>
+  </body>
+</html>
