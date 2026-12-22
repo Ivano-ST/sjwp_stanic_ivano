@@ -1,95 +1,368 @@
 <!doctype html>
-<html lang="en">
+<html lang="hr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="author" content="Ivano Stanic" />
-    <meta name="description" content="moja web stranica" />
-    <title>Ivano Stanic</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ivano | Početna</title>
+    <style>
+      :root {
+        --burgundy: #6b0f2a;
+        --burgundy-tamna: #470718;
+        --blush: #f3c5cc;
+        --chartreuse: #c4f000;
+        --meko: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --sjena: 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --burgundy: #5a0a21;
+          --burgundy-tamna: #380411;
+        }
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        min-height: 100vh;
+        background:
+          radial-gradient(
+            700px 500px at 15% 5%,
+            rgba(243, 197, 204, 0.2),
+            transparent 70%
+          ),
+          radial-gradient(
+            800px 600px at 95% 55%,
+            rgba(200, 35, 85, 0.32),
+            transparent 70%
+          ),
+          var(--burgundy);
+        color: var(--blush);
+        font-family: "Segoe UI", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      .omot {
+        width: min(960px, 100% - 32px);
+        margin: 0 auto;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid var(--chartreuse);
+        outline-offset: 3px;
+      }
+
+      /* Navigacija */
+      nav {
+        position: sticky;
+        top: 12px;
+        z-index: 10;
+        margin-top: 12px;
+      }
+      nav .omot {
+        width: fit-content;
+        max-width: calc(100% - 32px);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+        padding: 6px;
+        background: rgba(56, 4, 17, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(243, 197, 204, 0.22);
+        border-radius: 999px;
+        box-shadow: var(--sjena);
+      }
+      nav a {
+        padding: 8px 18px;
+        border-radius: 999px;
+        transition:
+          background 0.3s,
+          color 0.3s,
+          box-shadow 0.3s;
+      }
+      nav a:hover {
+        background: var(--blush);
+        color: var(--burgundy-tamna);
+        box-shadow: 0 0 18px rgba(243, 197, 204, 0.6);
+      }
+
+      /* Naslov */
+      header {
+        padding: 90px 0 40px;
+        animation: ulaz 0.9s var(--meko) both;
+      }
+      @keyframes ulaz {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+      h1,
+      h2 {
+        font-family: Didot, "Bodoni MT", Georgia, serif;
+        line-height: 1.05;
+      }
+      h1 {
+        font-size: clamp(5rem, 22vw, 12rem);
+        text-shadow:
+          0 0 45px rgba(243, 197, 204, 0.45),
+          0 12px 30px rgba(0, 0, 0, 0.6);
+      }
+      h1 span {
+        color: var(--chartreuse);
+        text-shadow: 0 0 25px rgba(196, 240, 0, 0.75);
+      }
+      header p {
+        max-width: 32rem;
+        margin-top: 20px;
+        font-size: 1.15rem;
+      }
+      h2 {
+        font-size: 2.4rem;
+        margin-bottom: 26px;
+      }
+      section {
+        padding: 45px 0;
+        scroll-margin-top: 70px;
+      }
+
+      /* Linkovi */
+      .linkovi {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 22px;
+      }
+      .linkovi a {
+        background: var(--blush);
+        color: var(--burgundy-tamna);
+        padding: 26px 24px;
+        border-radius: 24px;
+        font-size: 1.3rem;
+        font-weight: 700;
+        box-shadow: var(--sjena);
+        transition:
+          transform 0.35s var(--meko),
+          box-shadow 0.35s var(--meko);
+      }
+      .linkovi small {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 400;
+      }
+      .linkovi a:hover {
+        transform: translateY(-6px);
+        box-shadow:
+          0 0 30px rgba(243, 197, 204, 0.55),
+          0 24px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Zadaće */
+      .traka .omot {
+        background: var(--blush);
+        color: var(--burgundy-tamna);
+        padding: 32px 22px;
+        border-radius: 32px;
+        box-shadow:
+          0 0 50px rgba(243, 197, 204, 0.25),
+          var(--sjena);
+        border: 4px solid #c4f000;
+      }
+      .zadace {
+        list-style: none;
+        display: grid;
+        gap: 12px;
+      }
+      .zadace a {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        padding: 14px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.45);
+        transition:
+          background 0.3s,
+          color 0.3s,
+          box-shadow 0.3s,
+          transform 0.35s var(--meko);
+      }
+      .zadace b {
+        font:
+          700 1.4rem Didot,
+          Georgia,
+          serif;
+      }
+      .zadace a:hover {
+        background: var(--burgundy);
+        color: var(--blush);
+        transform: translateX(6px);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      }
+      .zadace a:hover b {
+        color: var(--chartreuse);
+      }
+
+      /* Slike */
+      .galerija {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 26px;
+      }
+      figure {
+        background: var(--blush);
+        color: var(--burgundy-tamna);
+        padding: 10px 10px 8px;
+        border-radius: 26px;
+        text-align: center;
+        box-shadow: var(--sjena);
+        transition:
+          transform 0.35s var(--meko),
+          box-shadow 0.35s var(--meko);
+      }
+      figure:hover {
+        transform: translateY(-6px);
+        box-shadow:
+          0 0 30px rgba(243, 197, 204, 0.5),
+          0 24px 40px rgba(0, 0, 0, 0.5);
+      }
+      .galerija img,
+      .mjesto {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        border-radius: 18px;
+        border: 4px solid #c4f000;
+      }
+      .mjesto {
+        display: grid;
+        place-items: center;
+        background: linear-gradient(
+          150deg,
+          var(--burgundy),
+          var(--burgundy-tamna)
+        );
+        color: var(--blush);
+      }
+      figcaption {
+        padding-top: 8px;
+      }
+
+      footer {
+        margin-top: 30px;
+        padding: 34px 16px;
+        text-align: center;
+        background: var(--burgundy-tamna);
+        border-radius: 32px 32px 0 0;
+        box-shadow: var(--sjena);
+      }
+      footer a {
+        border-bottom: 2px solid var(--chartreuse);
+        transition: text-shadow 0.3s;
+      }
+      footer a:hover {
+        text-shadow: 0 0 14px var(--chartreuse);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        header {
+          animation: none;
+        }
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <h1 style="font-size: large">ZADAĆE</h1>
-    <ol>
-      <li><a href="./Zadace/zadaca1.html">zadaca</a></li>
-      <li>zadaca</li>
-      <li>zadaca</li>
-      <li>zadaca</li>
-    </ol>
+    <nav>
+      <div class="omot">
+        <a href="#linkovi">Linkovi</a>
+        <a href="#zadace">Zadaće</a>
+        <a href="#slike">Slike</a>
+      </div>
+    </nav>
 
-    <!-- Naslovi HTML -->
-    <h1
-      style="
-        font-family:
-          Impact, Haettenschweiler, &quot;Arial Narrow Bold&quot;, sans-serif;
-      "
-    >
-      Moja web stranica
-    </h1>
-    <h2>Naslov 2</h2>
-    <h3>Naslov 3</h3>
-    <h4>Naslov 4</h4>
-    <h5>Naslov 5</h5>
-    <h6>Naslov 6</h6>
+    <header class="omot">
+      <h1>Ivano Stanić<span>.</span></h1>
+      <p>Ovo je moja stranica :)</p>
+    </header>
 
-    <!-- Paragrafi, br i hr tagovi
-     
-         Ctrl + shift + s (ekstenzije)
-         Alt + shift + a (komentar)
-         <p> za paragraf teksta
-         lorem*1 za dummy tekst
-         <br> za break(novi red)
-         <strong> za podebljat
-         <em> za nakosit
-         <hr /> za liniju ispod teksta
-         <pre> za uvucen tekst
-         img "enter" za sliku
-         Ako zelim link na nesto, stanem ispred tog teksta, napisem a i kliknem "enter",
-         (pod href ide link stranice)
-                Za font:
-         style: font-family: 'Arial', sans-serif; font-size: 200%; color: "blue"; font-weight: bold;;
-         Za sliku iz lokalnog repozitorija(foldera), ./
-         Za poredak npr. ul>li*5-->
+    <main>
+      <section id="linkovi">
+        <div class="omot">
+          <h2>Moji linkovi</h2>
+          <div class="linkovi">
+            <!-- Zamijeni # svojim adresama -->
+            <a href="IspitnaCSS/ispitna.html" target="_blank">IspitnaCSS</a>
+          </div>
+        </div>
+      </section>
 
-    <!--                         ZA FORME(UPISIVANJE)
-         method="get" je za "nevazne" podatke
-         method="post" je za vaznije podatke jer ce biti enkriptirani(password,...)
-         size="25" je za velicinu inputa
-         <input type="submit" value="Place an order"/> je za zavrsni button
+      <section id="zadace" class="traka">
+        <div class="omot">
+          <h2>Zadaće</h2>
+          <!-- Za novu zadaću kopiraj jedan <li> -->
+          <ol class="zadace">
+            <li>
+              <a href="zadace/zadaca1.html" target="_blank"
+                ><b>1.</b> Zadaća1</a
+              >
+            </li>
+            <li>
+              <a href="#" target="_blank"><b>2.</b>Zadaća2</a>
+            </li>
 
-         npr:
-         <label for="password">Unesite lozinku:</label>
-         <input type="password" name="password" id="password" /> <br /><br />
-         
-         -->
-    <p>
-      Lorem ipsum dolor sit, amet <strong>consectetur</strong> adipisicing elit.
-      Id in libero odio explicabo iure numquam commodi <br />
-      et cumque quam aliquid fuga <em>debitis</em>, necessitatibus vitae officia
-      nihil voluptatum nam ipsum. Facilis.
-    </p>
-    <hr />
-    <pre>
-      Moj tekst u novom formatu
-    </pre>
+            <li>
+              <a href="#" target="_blank"><b>3.</b>Zadaća3</a>
+            </li>
+          </ol>
+        </div>
+      </section>
 
-    <!-- Linkovi (a element) i image element -->
-    <p>Ovo je link na <a href="https://www.index.hr/">index.hr</a></p>
+      <section id="slike">
+        <div class="omot">
+          <h2>Slike</h2>
+          <div class="galerija">
+            <!-- Svaki <div class="mjesto">...</div> zamijeni s:
+               <img src="slike/slika1.jpg" alt="Opis slike"> -->
+            <figure>
+              <img src="Slike/tresnje.jpg" alt="Tresnje" />
+            </figure>
+            <figure>
+              <img src="Slike/burgundy car.jpg" alt="Auto" />
+            </figure>
+            <figure>
+              <img src="Slike/planina.jpg" alt="Planina" />
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
 
-    <img
-      src="https://ifs.org.uk/sites/default/files/styles/full_height_banner/public/2024-02/schoolbanner.jpg?itok=3IHI6IQh"
-      alt="slika skole"
-      width="500"
-    />
-    <img
-      src="https://hns.family/files/images_comet/24/7/2478b43744c57e366d16ff41a0c0bf3818b4474c.png"
-      alt="slika dome"
-      width="250"
-    />
-
-    <h2>Slika iz lokalnog repozitorija(foldera)</h2>
-    <img src="./Slike/SM7b mic.jpg" alt="SM7b Microphone" width="280" /> <br />
-    <br />
-
-    <a href="IspitnaCSS/ispitna.html">ispitna_vježba_2</a>
+    <footer>
+      <p>
+        Javi mi se:
+        <a
+          href="https://www.google.com/search?q=gmail&rlz=1C1OPNX_hrHR1179HR1179&oq=gmail&gs
+          _lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg7MhIIARAAGEMYgwEYsQMYgAQYigUyDQgCEAAYgwEYsQMYgAQyDQgDE
+          AAYgwEYsQMYgAQyEggEEAAYQxiDARixAxiABBiKBTISCAUQABhDGIMBGLEDGIAEGIoFMgYIBhBFGD0yBggHEEUYP
+          dIBCDExMjdqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8"
+          >ivano.stanic09@gmail.com</a
+        >
+      </p>
+    </footer>
   </body>
 </html>
